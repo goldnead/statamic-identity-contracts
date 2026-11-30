@@ -1,6 +1,8 @@
 # Changelog
 
-## 1.3.3 — 2026-11-30
+## 1.4.0 — 2026-11-30
+
+Minor because the renew page answers 410 instead of 200 when no fresh auto-login link can be issued.
 
 ### Fixed
 
