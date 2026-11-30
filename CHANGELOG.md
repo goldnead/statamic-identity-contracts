@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3.3 — 2026-11-30
+
+### Fixed
+
+- **Renew no longer says a mail is on its way when none is sent.** When no fresh auto-login link can be issued on renew (auto-login switched off in between, a veto, a missing route), no mail goes out and the page now answers 410 with the `autologin.outdated` view, instead of the "renewed" page. The case is logged as a warning.
+- **A failed verification no longer breaks the login.** When an auto-login click logs the person in and marking the address as verified fails, the error is logged and the request still succeeds, instead of answering 500. The address stays unverified.
+- **A failed link rewrite no longer empties the mail.** When a `preg_*` call fails (backtrack limit, JIT stack), the mail goes out with its original HTML or text body and a warning is logged, instead of a blank body.
+- **Silent failure paths are logged.** Exceptions in the auto-login eligibility check (logged without the email address, the answer stays "no"), a missing Eloquent user model for file-based Statamic users (once per instance), the fallback to `auth.providers.users.model` (once per instance), and an unrecognised subject in `IdentityManager::resolve()` (a notice with the type only, never the value).
+
+### Upgrading
+
+- No migration, no new config key, no Control-Panel bundle change. The only visible response change is the renew page: it answers 410 instead of 200 when no fresh link can be issued. Check this if your own code reacts to that page.
+
 ## 1.3.2 — 2026-11-16
 
 ### Changed
